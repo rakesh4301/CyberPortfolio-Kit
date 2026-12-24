@@ -1,0 +1,26 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local project data
+data/*.json
+!data/fictional-packet-path-explorer.json
+!data/.gitkeep
+
+# Generated exports
+exports/*
+!exports/.gitkeep
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

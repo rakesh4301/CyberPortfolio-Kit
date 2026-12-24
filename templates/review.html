@@ -1,0 +1,156 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Review - CyberPortfolio Kit</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+    <a href="/">&#8592; Home</a>
+
+    <h1>{{ p.title }}</h1>
+    <p>{{ p.tagline }}</p>
+
+    <section class="quality-dashboard">
+        <h2>Portfolio Quality Dashboard</h2>
+
+        <h3>Documentation Score</h3>
+
+    <p>
+        <strong>{{ quality.score }}/100</strong>
+        — {{ quality.rating }}
+    </p>
+
+    <div class="progress-track">
+        <div class="progress-fill"
+             style="width: {{ quality.score }}%">
+        </div>
+    </div>
+
+    <p>
+        Completed sections: {{ quality.completed|length }}
+        / {{ quality.completed|length + quality.missing|length }}
+    </p>
+
+    <h3>Completed Sections</h3>
+
+    {% if quality.completed %}
+        <ul>
+            {% for item in quality.completed %}
+                <li>
+                    {{ item.label }} — {{ item.points }} points
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No sections completed yet.</p>
+    {% endif %}
+
+    <h3>Missing Sections</h3>
+
+    {% if quality.missing %}
+        <ul>
+            {% for item in quality.missing %}
+                <li>
+                    {{ item.label }} — {{ item.points }} points
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>All documentation sections are filled.</p>
+    {% endif %}
+
+    <h3>Quality Warnings</h3>
+
+    {% if quality.warnings %}
+        <ul>
+            {% for warning in quality.warnings %}
+                <li class="danger">{{ warning }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="good">No quality warnings detected.</p>
+    {% endif %}
+
+    <p class="note">
+        This score measures documentation completeness only.
+        It does not verify security, code quality, or the truth
+        of project claims.
+    </p>
+    </section>
+
+    <section>
+        <h2>Privacy Pre-Export Report</h2>
+
+        <p><strong>Total findings:</strong> {{ findings|length }}</p>
+
+        {% set high = findings|selectattr('severity', 'equalto', 'HIGH')|list %}
+        {% set medium = findings|selectattr('severity', 'equalto', 'MEDIUM')|list %}
+        {% set review = findings|selectattr('severity', 'equalto', 'REVIEW')|list %}
+
+        <div class="report-summary">
+            <p><strong>HIGH:</strong> {{ high|length }}</p>
+            <p><strong>MEDIUM:</strong> {{ medium|length }}</p>
+            <p><strong>REVIEW:</strong> {{ review|length }}</p>
+        </div>
+
+        {% if findings %}
+            <p class="danger">
+                Potentially sensitive patterns detected.
+                Export is blocked until findings are resolved.
+            </p>
+
+            {% for f in findings %}
+                <div class="finding">
+                    <h3>{{ f.type }}</h3>
+                    <p>
+                        <strong>Severity:</strong>
+                        {{ f.severity }}
+                    </p>
+                    <p>
+                        <strong>Detected text:</strong>
+                        <code>{{ f.value }}</code>
+                    </p>
+                    <p class="note">
+                        Review this value and remove or safely replace
+                        sensitive information before exporting.
+                    </p>
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <p class="good">No known patterns detected.</p>
+            <p>You can proceed to export.</p>
+        {% endif %}
+
+        <p class="note">
+            A clean scan is not proof of safety. Manually inspect
+            screenshots, filenames, metadata, logs and exported files.
+        </p>
+    </section>
+
+    {% for k, v in p.items() %}
+        {% if v and k not in ['title', 'tagline'] %}
+            <section>
+                <h2>{{ k.replace('_', ' ').title() }}</h2>
+                <pre>{{ v }}</pre>
+            </section>
+        {% endif %}
+    {% endfor %}
+
+    <form method="post" action="/export/{{ name }}">
+        <button {% if findings %}disabled{% endif %}>
+            Export README + Static Page
+        </button>
+    </form>
+
+    <p class="note">
+        Export creates local files only. Publishing remains a separate
+        manual action.
+    </p>
+</main>
+</body>
+</html>

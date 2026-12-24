@@ -1,0 +1,12 @@
+# Manual privacy checklist
+- [ ] No passwords, API keys, access tokens, private keys, cookies or session IDs.
+- [ ] No real IPs, internal hostnames, domains, MAC addresses or revealing network diagrams.
+- [ ] No personal emails, phone numbers, names, student IDs, addresses or account identifiers without consent.
+- [ ] Inspect screenshots for usernames, paths, browser tabs, notifications and hidden panels.
+- [ ] Remove image/document metadata where appropriate; inspect QR codes and barcodes.
+- [ ] Sanitize logs, packet captures, CSV/JSON fixtures and filenames.
+- [ ] Use synthetic sample data or obtain explicit approval to share.
+- [ ] Check Git history: deleting a secret from the latest file does not erase old commits.
+- [ ] Verify rights to third-party logos, screenshots and datasets.
+- [ ] Match claims to implementation and reproducible evidence.
+- [ ] Open and inspect the exact exported README and HTML before manual publication.

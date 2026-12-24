@@ -1,0 +1,15 @@
+{
+  "title": "Packet Path Explorer \u2014 Fictional Example",
+  "tagline": "A tiny dashboard that summarizes a synthetic CSV trace.",
+  "problem": "Beginners can find packet captures hard to interpret. This fictional demo summarizes a small synthetic CSV fixture.",
+  "architecture": "A local Python parser reads a bundled CSV fixture and renders protocol counts. It performs no packet capture or network activity.",
+  "tools": "Python 3.11\nFlask\nHTML/CSS\nunittest",
+  "screenshots": "Add a screenshot captured from your own running local demo.",
+  "sample_data": "timestamp,src,dst,protocol\n2026-01-01T10:00:00Z,client-a,server-a,TCP\n2026-01-01T10:00:01Z,client-a,server-b,DNS",
+  "decisions": "Uses synthetic rows and documentation-only IP ranges to keep the demonstration safe and repeatable.",
+  "tests": "Run python -m unittest discover -s tests -v. The included tests validate the privacy scanner and export formatting; they do not test packet analysis.",
+  "limitations": "Does not capture live traffic, detect attacks, or demonstrate production-scale performance.",
+  "lessons": "Synthetic fixtures make demos repeatable. A future iteration could add schema validation and more fixture cases.",
+  "demo_steps": "1. Create a virtual environment.\n2. Install requirements.txt.\n3. Run python app.py.\n4. Open http://127.0.0.1:5000.",
+  "claims": "Implemented: local case-study authoring and static export. Evidence: included unit tests. Do not claim threat detection or production readiness."
+}
